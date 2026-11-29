@@ -1,0 +1,56 @@
+{
+  "chunks": [
+    {
+      "file": "val_00000.npz",
+      "images": 64,
+      "sha256": "3a48efaf06a23d20e85a8222a287e0ae461091d376da0b0e081454b573f45a47"
+    },
+    {
+      "file": "val_00064.npz",
+      "images": 64,
+      "sha256": "a9b05093bcb03bad2c8addb1860534112a356bbdff33e3ed073f8f8a5ceb332b"
+    },
+    {
+      "file": "val_00128.npz",
+      "images": 64,
+      "sha256": "5dabfbcb6c9246452860e5843256669a74190c81078988609041ce504bfbe805"
+    },
+    {
+      "file": "val_00192.npz",
+      "images": 64,
+      "sha256": "bd8098ee6a8459c7424900c9fbab5bf8258df3862b58f4c006f4398a80853bfd"
+    },
+    {
+      "file": "val_00256.npz",
+      "images": 64,
+      "sha256": "7e722395281cdd92b8b534295b1862e9c6ff540679360c62dcf6754af9eb1e4b"
+    },
+    {
+      "file": "val_00320.npz",
+      "images": 64,
+      "sha256": "e402e012eda585f7c05aa2a6476906212628d1c3ef61a6c1e74603a5dac53452"
+    },
+    {
+      "file": "val_00384.npz",
+      "images": 64,
+      "sha256": "e4379854cb2ce572657a92a14ca69acbbd53b74e3aa456ef6630829310f633b4"
+    },
+    {
+      "file": "val_00448.npz",
+      "images": 11,
+      "sha256": "5f85795e1921448fbdb33374a5eb33d8fff3a28974c656ad49d3b330ee846f84"
+    }
+  ],
+  "identical_labels": true,
+  "maximum_score_difference": 1.1102230246251565e-16,
+  "metrics": {
+    "ROC_AUC": 0.767849005012912,
+    "accuracy": 0.6993464052287581,
+    "average_precision": 0.7790403575839657,
+    "balanced_accuracy": 0.6986936047394805,
+    "correct_images": 321,
+    "macro_F1": 0.6979687201983598,
+    "mean_group_accuracy": 0.6999830387282118
+  },
+  "plan_sha256": "916014ebb0209dc36ce497a311fac710f8d3d6fee0f97022f05283e96bc44bd2"
+}

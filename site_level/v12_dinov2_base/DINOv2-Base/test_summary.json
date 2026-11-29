@@ -1,0 +1,110 @@
+{
+  "best_epoch": 9,
+  "checkpoint_sha256": "e2b61eb4e9dd4e426a8244a5e6af7f5375f82cf7a640ef8047f0dffa639ea57c",
+  "chunks": [
+    {
+      "file": "test_00000.npz",
+      "images": 64,
+      "sha256": "813b4510bbcdfb6bf4b2d108dbbb65d8eb07c4c50ba4ab75ac9d123d2ab80ec7"
+    },
+    {
+      "file": "test_00064.npz",
+      "images": 64,
+      "sha256": "72e84a8469a1da0c15310faee2857c7e2d16e763e1daa46ade2b9b8341493d79"
+    },
+    {
+      "file": "test_00128.npz",
+      "images": 64,
+      "sha256": "aa4a9b47f216548f8567815594f1fe42f0e2031676f928cc87aba28022315c5f"
+    },
+    {
+      "file": "test_00192.npz",
+      "images": 64,
+      "sha256": "899aeac35392aa32fe90f7a33a25c8f560b5032804b964c70a7c2808199281f1"
+    },
+    {
+      "file": "test_00256.npz",
+      "images": 64,
+      "sha256": "a07cc8d31103ab39c6725b69b7b4f0bd1e4b09bcd552c01ffffc1f2dc6339907"
+    },
+    {
+      "file": "test_00320.npz",
+      "images": 64,
+      "sha256": "fccfb730c91c3c60a8d485da59fd935b729a02b37a10dcbdf13c932703bb8418"
+    },
+    {
+      "file": "test_00384.npz",
+      "images": 64,
+      "sha256": "8b487621a6c00148e8cb148477d01ac4720f363b09743ace6671063db07d6a09"
+    },
+    {
+      "file": "test_00448.npz",
+      "images": 64,
+      "sha256": "0f0d9c7ef910e0deb5622196113ff5c9056d87b1bad45b12835afbbc78e4cafd"
+    },
+    {
+      "file": "test_00512.npz",
+      "images": 64,
+      "sha256": "8e5039da166765d906608964f85239f60c0deb3372d4876bfb396da316b12137"
+    },
+    {
+      "file": "test_00576.npz",
+      "images": 64,
+      "sha256": "e4eec0b07e67db214a49c7aecd68ea3106b2b2a56604c7c23d40dde8c80e8ff0"
+    },
+    {
+      "file": "test_00640.npz",
+      "images": 64,
+      "sha256": "751017f2311cbd0553d2d2a8e4684d76a36d0ed7e918e43e39604549e0dfe624"
+    },
+    {
+      "file": "test_00704.npz",
+      "images": 64,
+      "sha256": "1e3a55fcdf00b1ba786f2df71cb636df8449aae5086fe4ba2c62744f853b9482"
+    },
+    {
+      "file": "test_00768.npz",
+      "images": 64,
+      "sha256": "baefd40d855220d16f72a4f7b5c0400b25190ceb356dc04601997f442e153e1d"
+    },
+    {
+      "file": "test_00832.npz",
+      "images": 64,
+      "sha256": "c044c638f8782b59cde1229b34c7e8c6bb340951f98d58ceb69842830b06051c"
+    },
+    {
+      "file": "test_00896.npz",
+      "images": 23,
+      "sha256": "b1df4c7aff5ada0ab684554acd8222e82a7f20aeb17c28416d19909ccc68668c"
+    }
+  ],
+  "metrics": {
+    "ROC_AUC": 0.7777840936004926,
+    "accuracy": 0.7105549510337323,
+    "average_precision": 0.7800779744393146,
+    "balanced_accuracy": 0.7109042679171995,
+    "correct_images": 653,
+    "macro_F1": 0.7104311774461027,
+    "mean_group_accuracy": 0.7185719197740648
+  },
+  "model": "DINOv2-Base",
+  "output_files_sha256": {
+    "confusion_matrix.csv": "e34ca1a6d49b93c09dcfc3b21a731b579fc26ffc91f2585663844d06d6082d8b",
+    "group_accuracy.csv": "41e024da563b8b4cca7b856ec96bafb434603d14d606da37208fe815745f721a",
+    "per_class_metrics.csv": "5be297bae7f79a8e26dbed4c8502ee452e7ed3744d3b5cd32cdc46c226d51b90",
+    "test_predictions.csv": "3a88a3ef5cfb59e2f9eca6aeb5cc7ef3ed2e5ef3b8318c177a69b4fb39c47523"
+  },
+  "plan_sha256": "916014ebb0209dc36ce497a311fac710f8d3d6fee0f97022f05283e96bc44bd2",
+  "prior_test_access": [
+    "v3 ResNet50",
+    "v11 frozen Base",
+    "v6 three deep models",
+    "v2 HOG-SVM"
+  ],
+  "protocol": "v12 Base extension of original v6 training procedure",
+  "selected_stage": "finetuning",
+  "test_based_checkpoint_selection": false,
+  "test_groups": 127,
+  "test_images": 919,
+  "threshold": 0.5
+}
