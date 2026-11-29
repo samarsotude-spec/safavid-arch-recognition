@@ -1,0 +1,44 @@
+{
+  "model": "HOG + Linear SVM",
+  "training_seed": 42,
+  "data_split_seed": 42,
+  "input_size": [
+    224,
+    224
+  ],
+  "color_mode": "grayscale",
+  "class_to_index": {
+    "non_safavid_arched_forms": 0,
+    "safavid_arched_forms": 1
+  },
+  "train_count": 3210,
+  "validation_count": 459,
+  "test_count": 919,
+  "hog_parameters": {
+    "orientations": 9,
+    "pixels_per_cell": [
+      16,
+      16
+    ],
+    "cells_per_block": [
+      2,
+      2
+    ],
+    "block_norm": "L2-Hys",
+    "transform_sqrt": false,
+    "feature_vector": true,
+    "channel_axis": null
+  },
+  "expected_feature_length": 6084,
+  "feature_standardization": "StandardScaler fitted on training features only",
+  "classifier": "LinearSVC",
+  "c_candidates": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "selection_metric": "validation macro F1",
+  "test_images_opened": false
+}
