@@ -1,0 +1,66 @@
+{
+  "C_grid": [
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "class_to_index": {
+    "NonSafavid": 0,
+    "Safavid": 1
+  },
+  "geometry": {
+    "decode": "Pillow, frame 0, strict decode, convert to RGB",
+    "interpolation": "Pillow bilinear",
+    "padding": "Center on RGB canvas; odd extra pixel goes to bottom or right",
+    "padding_rgb": [
+      124,
+      116,
+      104
+    ],
+    "resize": "Scale the longer side to 224; round the shorter side, minimum 1",
+    "size": [
+      224,
+      224
+    ]
+  },
+  "grayscale": "Pillow RGB canvas.convert('L'); float32 divided by 255",
+  "hog": {
+    "block_norm": "L2-Hys",
+    "cells_per_block": [
+      2,
+      2
+    ],
+    "channel_axis": null,
+    "feature_vector": true,
+    "orientations": 9,
+    "pixels_per_cell": [
+      8,
+      8
+    ],
+    "transform_sqrt": false
+  },
+  "manifest_sha256": "b343c88a612bde56aebd9360ae9fff659a5027662fb6f6667b29481a14aa091e",
+  "model": "HOG_LinearSVM",
+  "protocol_sha256": "e57961650f1dab0915f3e0c67a83e1b3e97fbac3c4ea01d4a0cff549adf3819a",
+  "scaler": "StandardScaler; train only",
+  "svm_parameters": {
+    "class_weight": null,
+    "dual": true,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "loss": "squared_hinge",
+    "max_iter": 20000,
+    "penalty": "l2",
+    "random_state": 2026,
+    "tol": 0.0001
+  },
+  "versions": {
+    "Pillow": "11.3.0",
+    "joblib": "1.6.0",
+    "numpy": "2.4.6",
+    "scikit-image": "0.25.2",
+    "scikit-learn": "1.6.1"
+  }
+}
