@@ -1,0 +1,125 @@
+{
+  "all_models_passed": true,
+  "effective_batch_images": 32,
+  "note": "Only Base checked anew; original three-model evidence inherited. No disposable weights saved.",
+  "parent_preflight_sha256": "d7e366e7eb7dfabe83b4d69c088d06eee9cf44fccc2912eb3f74374919320f4b",
+  "physical_batch_images": 4,
+  "physical_batch_views": 20,
+  "preparation_source_sha256": "967ca7bcd99e196d370b5165447d47bc6a918e8ed7da4885e4d43ee0c5b5c0db",
+  "results": {
+    "ConvNeXt-Tiny": {
+      "accumulation_windows_checked": [
+        32,
+        14
+      ],
+      "batchnorm_buffers_unchanged": true,
+      "evidence_origin": "Original v6 preflight; unchanged model code path; not rerun",
+      "finetuning_gradient_check": true,
+      "head_only_gradient_check": true,
+      "passed": true,
+      "peak_allocated_GiB": 2.508714199066162,
+      "peak_reserved_GiB": 2.587890625,
+      "seconds": 5.204675087999931
+    },
+    "DINOv2-Base": {
+      "accumulation_windows_checked": [
+        32,
+        14
+      ],
+      "batchnorm_buffers_unchanged": true,
+      "checks": [
+        {
+          "microbatches": [
+            4
+          ],
+          "passed": true,
+          "stage": "head_only",
+          "window_images": 4
+        },
+        {
+          "microbatches": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "passed": true,
+          "stage": "finetuning",
+          "window_images": 32
+        },
+        {
+          "microbatches": [
+            4,
+            4,
+            4,
+            2
+          ],
+          "passed": true,
+          "stage": "finetuning",
+          "window_images": 14
+        }
+      ],
+      "evidence_origin": "Fresh disposable Base model; actual backward and AdamW steps",
+      "finetuning_gradient_check": true,
+      "head_only_gradient_check": true,
+      "passed": true,
+      "peak_allocated_GiB": 4.685696125030518,
+      "peak_reserved_GiB": 5.01171875
+    },
+    "DINOv2-Small": {
+      "accumulation_windows_checked": [
+        32,
+        14
+      ],
+      "batchnorm_buffers_unchanged": true,
+      "evidence_origin": "Original v6 preflight; unchanged model code path; not rerun",
+      "finetuning_gradient_check": true,
+      "head_only_gradient_check": true,
+      "passed": true,
+      "peak_allocated_GiB": 2.0100560188293457,
+      "peak_reserved_GiB": 2.3828125,
+      "seconds": 3.848189899999852
+    },
+    "ResNet50": {
+      "accumulation_windows_checked": [
+        32,
+        14
+      ],
+      "batchnorm_buffers_unchanged": true,
+      "evidence_origin": "Original v6 preflight; unchanged model code path; not rerun",
+      "finetuning_gradient_check": true,
+      "head_only_gradient_check": true,
+      "passed": true,
+      "peak_allocated_GiB": 2.0326170921325684,
+      "peak_reserved_GiB": 2.115234375,
+      "seconds": 3.5782433230001516
+    }
+  },
+  "sample_image_ids": [
+    "NS_01138",
+    "NS_00152",
+    "NS_00210",
+    "NS_02087"
+  ],
+  "signature": {
+    "environment": {
+      "Pillow": "11.3.0",
+      "Python": "3.13.16",
+      "cuda": "13.0",
+      "cudnn": 92800,
+      "gpu": "Tesla T4",
+      "numpy": "2.4.6",
+      "precision": "FP32; AMP off; TF32 off",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "transformers": "5.22.1"
+    },
+    "implementation_sha256": "676f39b40006e4e0417f1bf15fb44f952da0a3ab4ff19ebf9df8f94a8f35548b",
+    "protocol_sha256": "90197123e5b8d186f325c08cf6ec20a27b47cb1ea77567afe88c26871fcd3a90"
+  },
+  "test_images_opened": 0
+}

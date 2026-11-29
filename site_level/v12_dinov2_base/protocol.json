@@ -1,0 +1,204 @@
+{
+  "augmentation": {
+    "additional_random_transforms": false,
+    "rule": "Use the existing per-image, per-epoch brightness/contrast factors and order identically for all five views, after resize and before padding.",
+    "schedule_file": "shared_train_schedule.csv",
+    "schedule_sha256": "c008a527d93ebeae0c0be1f0913ce8af832f49369c10ca92a1570c6161c8c089",
+    "train_only": true
+  },
+  "change_policy": "No model-specific changes within this protocol. Any method change requires a separate version and separate comparison.",
+  "comparison_scope": "Original v6 optimization and selection procedure extended to public DINOv2-Base; architectures/public weights differ.",
+  "dataset": {
+    "class_to_index": {
+      "NonSafavid": 0,
+      "Safavid": 1
+    },
+    "image_path_column": "ArchivePath",
+    "images": {
+      "test": 919,
+      "train": 3214,
+      "val": 459
+    },
+    "manifest_path": "metadata/split_manifest.csv",
+    "manifest_sha256": "b343c88a612bde56aebd9360ae9fff659a5027662fb6f6667b29481a14aa091e",
+    "positive_class": "Safavid",
+    "site_groups": {
+      "test": 127,
+      "train": 448,
+      "val": 64
+    },
+    "split_seed": 42,
+    "verified_zip_sha256": "96cb226cfe140fe811b8c109a47f984a38f7f502dfdc9a70477e5cb64bd3df8d",
+    "version": "Phase2_site_seed42_v1_decodeQC1",
+    "zip_path": "/content/drive/MyDrive/Phase2_site_seed42_v1_decodeQC1/Phase2_site_seed42_v1_decodeQC1.zip"
+  },
+  "evaluation": {
+    "class_order": [
+      "NonSafavid",
+      "Safavid"
+    ],
+    "existing_test_status": "v3 ResNet, v11 frozen Base and all v6 model test results already observed",
+    "metrics": [
+      "accuracy",
+      "balanced_accuracy",
+      "macro_F1",
+      "per_class_precision_recall_F1",
+      "confusion_matrix",
+      "mean_group_accuracy"
+    ],
+    "prediction": "Argmax; Safavid_score = softmax(logits)[:,1]",
+    "selection_split": "val",
+    "test_during_development": "Forbidden"
+  },
+  "execution": {
+    "AMP": false,
+    "TF32": false,
+    "cudnn_benchmark": false,
+    "gpu": "Tesla T4",
+    "on_preflight_failure": "Stop; do not silently change batch or precision",
+    "precision": "FP32",
+    "preflight": "All three models must pass before any pilot training",
+    "runtime_versions": "Record and match across compared runs"
+  },
+  "extension_provenance": {
+    "old_three_model_preflight": "Inherited evidence with unchanged original model code paths; fresh Base preflight required",
+    "parent_bundle_sha256": "90ff14f46f2f022eb29ad43c2a3f757c54f44d1c732463329b6e0b62bbea480e",
+    "public_initialization_only": true,
+    "test_not_used_for_checkpoint_selection": true,
+    "test_threshold": 0.5,
+    "timing": "Additional experiment designed after previous test results were observed"
+  },
+  "initialization": {
+    "backbone": "Fresh documented public pretrained weights",
+    "head": "New Linear(feature_dimension, 2)",
+    "head_bias": "Zeros",
+    "head_seed": 2026,
+    "head_weight": "Normal(mean=0, std=0.01)",
+    "old_experiment_checkpoints_or_SVM_heads": "Do not load"
+  },
+  "models": {
+    "ConvNeXt-Tiny": {
+      "dimension": 768,
+      "per_view_features": "Global pooling and classifier LayerNorm",
+      "weights": "torchvision ConvNeXt_Tiny_Weights.IMAGENET1K_V1"
+    },
+    "DINOv2-Base": {
+      "dimension": 768,
+      "per_view_features": "Final CLS token",
+      "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+      "weights": "facebook/dinov2-base"
+    },
+    "DINOv2-Small": {
+      "dimension": 384,
+      "per_view_features": "Final CLS token",
+      "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+      "weights": "facebook/dinov2-small"
+    },
+    "ResNet50": {
+      "dimension": 2048,
+      "per_view_features": "Global average pooling before fc",
+      "weights": "torchvision ResNet50_Weights.IMAGENET1K_V2"
+    }
+  },
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "parent_protocol_sha256": "01deeed892c387d5b4f299c5469cbf03883bcece2a705fcc888e96892643390f",
+  "pilot_model": "DINOv2-Base",
+  "pilot_reference": {
+    "model": "DINOv2-Small",
+    "protocol_sha256": "01deeed892c387d5b4f299c5469cbf03883bcece2a705fcc888e96892643390f"
+  },
+  "protocol_version": "v12_dinov2base_matched_v6_seed2026",
+  "purpose": "Additional DINOv2-Base under the original v6 training procedure",
+  "records": {
+    "checkpoints": "Best and last; model, optimizer, epoch, stage, history, RNG",
+    "implementation": "Save code and hashes before training",
+    "predictions": "ImageID, SplitGroup, y_true, y_pred, Safavid_score",
+    "resume": "Resume last fully committed epoch; no restart of finished models"
+  },
+  "training": {
+    "accumulation_steps": 8,
+    "backbone_mode": "eval() in both stages: fixed BatchNorm running statistics, disabled dropout/stochastic depth; autograd enabled during fine-tuning.",
+    "backbone_requires_grad": "False in epochs 1-3; True from epoch 4",
+    "batchnorm_affine_parameters": "Trainable during full fine-tuning",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "early_stopping_patience": 5,
+    "early_stopping_rule": "No early stopping in epochs 1-3. Start counter at zero before epoch 4; retain best validation score from warm-up. Stop after 5 consecutive fine-tuning epochs without strict improvement over the overall best.",
+    "effective_batch_images": 32,
+    "epsilon": 1e-08,
+    "full_finetuning_epochs": [
+      4,
+      25
+    ],
+    "gradient_scaling": "Sum image losses within each microbatch and divide by actual image count of its full accumulation window: 32, or final 14. No additional division by 5 or by accumulation_steps.",
+    "head_mode": "train() during optimization",
+    "head_only_epochs": [
+      1,
+      2,
+      3
+    ],
+    "last_update_images": 14,
+    "learning_rates": {
+      "backbone": 1e-06,
+      "head": 0.0001
+    },
+    "loss": "Unweighted CrossEntropyLoss on image-level two-class logits",
+    "lr_schedule": "Constant",
+    "max_total_epochs": 25,
+    "optimizer": "AdamW",
+    "optimizer_state": "Preserve head state across stage transition",
+    "physical_batch_images": 4,
+    "physical_batch_views": 20,
+    "sampling": "Each training ImageID once per epoch, shared schedule order",
+    "seed": 2026,
+    "selection": "Highest image-level validation macro-F1 over epochs 1-25",
+    "stage_transition": "Continue from epoch 3 last state; no checkpoint rewind",
+    "tie_rule": "Keep earliest epoch",
+    "validation_frequency": "End of every epoch",
+    "views_per_image": 5,
+    "weight_decay": 0.01,
+    "weight_decay_scope": "All trainable parameters"
+  },
+  "views": {
+    "aggregation": "Arithmetic mean of 5 feature vectors before one Linear head",
+    "count": 5,
+    "crop_boxes": "Four corner squares; PIL right/bottom bounds exclusive",
+    "crop_side": "max(1, round(0.8 * min(original_width, original_height)))",
+    "crop_source": "Original EXIF-corrected RGB image, before resizing",
+    "decode": "Strict Pillow decode; frame 0; EXIF transpose; RGB",
+    "interpolation": "Pillow bilinear",
+    "loss_unit": "One image, not one crop",
+    "order": [
+      "full",
+      "top_left",
+      "top_right",
+      "bottom_left",
+      "bottom_right"
+    ],
+    "padding": "Centered; odd extra pixel bottom/right",
+    "padding_rgb": [
+      124,
+      116,
+      104
+    ],
+    "resize": "Long side to 224; short side max(1, round(short*scale))",
+    "size": [
+      224,
+      224
+    ],
+    "validation": "Same fixed five views; no brightness/contrast augmentation"
+  }
+}
