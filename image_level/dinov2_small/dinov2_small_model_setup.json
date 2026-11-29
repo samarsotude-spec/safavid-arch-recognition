@@ -1,0 +1,47 @@
+{
+  "model_name": "DINOv2-Small",
+  "model_identifier": "facebook/dinov2-small",
+  "pretraining": "self-supervised DINOv2 pretraining",
+  "selection_rationale": "DINOv2-Small was selected as the self-supervised Vision Transformer comparator because its parameter count is close to ResNet50 and ConvNeXt-Tiny.",
+  "fine_tuning_strategy": "full fine-tuning",
+  "hidden_size": 384,
+  "classifier_output_classes": 2,
+  "total_parameters": 22057346,
+  "trainable_parameters": 22057346,
+  "frozen_parameters": 0,
+  "input_size": [
+    3,
+    224,
+    224
+  ],
+  "class_to_index": {
+    "non_safavid_arched_forms": 0,
+    "safavid_arched_forms": 1
+  },
+  "physical_batch_size": 16,
+  "gradient_accumulation_steps": 2,
+  "effective_batch_size": 32,
+  "loss": "CrossEntropyLoss with label_smoothing=0.1",
+  "optimizer": {
+    "name": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001
+  },
+  "scheduler": {
+    "name": "ReduceLROnPlateau",
+    "mode": "max",
+    "factor": 0.5,
+    "patience": 2,
+    "minimum_learning_rate": 1e-06
+  },
+  "maximum_epochs": 20,
+  "early_stopping_patience": 5,
+  "gradient_clip_norm": 1.0,
+  "checkpoint_selection_metric": "validation macro F1",
+  "transformers_version": "5.15.1",
+  "seed": 42,
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "forward_pass_verified": true,
+  "test_subset_opened": false
+}
