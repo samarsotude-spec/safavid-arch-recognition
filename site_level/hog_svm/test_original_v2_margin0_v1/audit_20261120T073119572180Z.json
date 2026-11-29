@@ -1,0 +1,361 @@
+{
+  "created_utc": "2026-11-20T07:31:18.037663+00:00",
+  "purpose": "Inspect existing HOG artifacts before reproducing validation",
+  "environment": {
+    "Python": "3.13.16",
+    "numpy": "2.4.6",
+    "scikit_learn": "1.6.1",
+    "joblib": "1.6.0"
+  },
+  "training": false,
+  "test_inference": false,
+  "files": [
+    {
+      "relative_path": "C_search.csv",
+      "bytes": 307
+    },
+    {
+      "relative_path": "best_pipeline.joblib",
+      "bytes": 842142
+    },
+    {
+      "relative_path": "best_validation_predictions.csv",
+      "bytes": 22364
+    },
+    {
+      "relative_path": "candidate_C_0.001.joblib",
+      "bytes": 841035
+    },
+    {
+      "relative_path": "candidate_C_0.01.joblib",
+      "bytes": 841035
+    },
+    {
+      "relative_path": "candidate_C_0.1.joblib",
+      "bytes": 841035
+    },
+    {
+      "relative_path": "candidate_C_1.joblib",
+      "bytes": 841035
+    },
+    {
+      "relative_path": "candidate_C_10.joblib",
+      "bytes": 841035
+    },
+    {
+      "relative_path": "hog_train.joblib",
+      "bytes": 337454402
+    },
+    {
+      "relative_path": "hog_val.joblib",
+      "bytes": 48193170
+    },
+    {
+      "relative_path": "run_info.json",
+      "bytes": 1481
+    },
+    {
+      "relative_path": "validation_C_0.001.csv",
+      "bytes": 22364
+    },
+    {
+      "relative_path": "validation_C_0.01.csv",
+      "bytes": 22354
+    },
+    {
+      "relative_path": "validation_C_0.1.csv",
+      "bytes": 22350
+    },
+    {
+      "relative_path": "validation_C_1.csv",
+      "bytes": 22368
+    },
+    {
+      "relative_path": "validation_C_10.csv",
+      "bytes": 22343
+    }
+  ],
+  "json_documents": {
+    "HOG_LinearSVM/run_info.json": {
+      "sha256": "44244360f4700f8ea0a6973a615db6ee1bca4ac86d72b6ab1b7666f589a67d2e",
+      "content": {
+        "C_grid": [
+          0.001,
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "class_to_index": {
+          "NonSafavid": 0,
+          "Safavid": 1
+        },
+        "geometry": {
+          "decode": "Pillow, frame 0, strict decode, convert to RGB",
+          "interpolation": "Pillow bilinear",
+          "padding": "Center on RGB canvas; odd extra pixel goes to bottom or right",
+          "padding_rgb": [
+            124,
+            116,
+            104
+          ],
+          "resize": "Scale the longer side to 224; round the shorter side, minimum 1",
+          "size": [
+            224,
+            224
+          ]
+        },
+        "grayscale": "Pillow RGB canvas.convert('L'); float32 divided by 255",
+        "hog": {
+          "block_norm": "L2-Hys",
+          "cells_per_block": [
+            2,
+            2
+          ],
+          "channel_axis": null,
+          "feature_vector": true,
+          "orientations": 9,
+          "pixels_per_cell": [
+            8,
+            8
+          ],
+          "transform_sqrt": false
+        },
+        "manifest_sha256": "b343c88a612bde56aebd9360ae9fff659a5027662fb6f6667b29481a14aa091e",
+        "model": "HOG_LinearSVM",
+        "protocol_sha256": "e57961650f1dab0915f3e0c67a83e1b3e97fbac3c4ea01d4a0cff549adf3819a",
+        "scaler": "StandardScaler; train only",
+        "svm_parameters": {
+          "class_weight": null,
+          "dual": true,
+          "fit_intercept": true,
+          "intercept_scaling": 1,
+          "loss": "squared_hinge",
+          "max_iter": 20000,
+          "penalty": "l2",
+          "random_state": 2026,
+          "tol": 0.0001
+        },
+        "versions": {
+          "Pillow": "11.3.0",
+          "joblib": "1.6.0",
+          "numpy": "2.4.6",
+          "scikit-image": "0.25.2",
+          "scikit-learn": "1.6.1"
+        }
+      }
+    },
+    "protocol.json": {
+      "sha256": "e57961650f1dab0915f3e0c67a83e1b3e97fbac3c4ea01d4a0cff549adf3819a",
+      "content": {
+        "protocol_version": "v2",
+        "dataset": {
+          "version": "Phase2_site_seed42_v1_decodeQC1",
+          "zip_path": "/content/drive/MyDrive/Phase2_site_seed42_v1_decodeQC1/Phase2_site_seed42_v1_decodeQC1.zip",
+          "verified_zip_sha256": "96cb226cfe140fe811b8c109a47f984a38f7f502dfdc9a70477e5cb64bd3df8d",
+          "manifest_path": "metadata/split_manifest.csv",
+          "manifest_sha256": "b343c88a612bde56aebd9360ae9fff659a5027662fb6f6667b29481a14aa091e",
+          "image_path_column": "ArchivePath",
+          "split_seed": 42,
+          "images": {
+            "train": 3214,
+            "val": 459,
+            "test": 919
+          },
+          "site_groups": {
+            "train": 448,
+            "val": 64,
+            "test": 127
+          },
+          "class_to_index": {
+            "NonSafavid": 0,
+            "Safavid": 1
+          },
+          "positive_class": "Safavid"
+        },
+        "image_geometry": {
+          "decode": "Pillow, frame 0, strict decode, convert to RGB",
+          "size": [
+            224,
+            224
+          ],
+          "resize": "Scale the longer side to 224; round the shorter side, minimum 1",
+          "interpolation": "Pillow bilinear",
+          "padding": "Center on RGB canvas; odd extra pixel goes to bottom or right",
+          "padding_rgb": [
+            124,
+            116,
+            104
+          ]
+        },
+        "deep_models": {
+          "ConvNeXt-Tiny": "torchvision ConvNeXt_Tiny_Weights.IMAGENET1K_V1",
+          "ResNet50": "torchvision ResNet50_Weights.IMAGENET1K_V2",
+          "DINOv2-Small": "facebook/dinov2-small; CLS token with linear classification head"
+        },
+        "shared_deep_training": {
+          "training_seed": 2026,
+          "initialization": "Public pretrained backbone; new two-class head; fine-tune all parameters",
+          "train_transform_order": [
+            "Strict RGB decode, then resize preserving aspect ratio",
+            "Apply the scheduled brightness and contrast factors in the scheduled order using Pillow ImageEnhance",
+            "Pad to 224x224, convert to tensor in [0,1], normalize"
+          ],
+          "val_test_transform": "Same geometry and normalization; deterministic; no ColorJitter",
+          "normalization_mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "normalization_std": [
+            0.229,
+            0.224,
+            0.225
+          ],
+          "sampling": "Use each training ImageID exactly once per epoch in shared schedule order.",
+          "loss": "Unweighted cross-entropy",
+          "optimizer": "AdamW",
+          "learning_rate": 3e-05,
+          "weight_decay": 0.01,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "epsilon": 1e-08,
+          "lr_schedule": "Constant",
+          "target_effective_batch_size": 32,
+          "batch_policy": {
+            "target_effective_batch_size": 32,
+            "preflight": "Test forward and backward for all three models on the same GPU in FP32 before training.",
+            "physical_batch_candidates_descending": [
+              32,
+              16,
+              8,
+              4,
+              2,
+              1
+            ],
+            "selection": "Use the largest tested physical batch that succeeds for all three models.",
+            "accumulation": "32 divided by the common physical batch size; identical for all three models.",
+            "last_update": "Keep the final 14 images of each epoch; average loss over the actual 14 images."
+          },
+          "max_epochs": 25,
+          "validation_frequency": "End of every epoch",
+          "checkpoint_metric": "Validation image-level macro-F1 over both classes",
+          "checkpoint_rule": "Strict improvement; keep earliest epoch on ties",
+          "early_stopping": "Stop after 5 consecutive validation epochs without strict improvement",
+          "prediction": "Argmax of two logits; Safavid score = softmax probability of class 1",
+          "shared_schedule": {
+            "file": "shared_train_schedule.csv",
+            "sha256": "c008a527d93ebeae0c0be1f0913ce8af832f49369c10ca92a1570c6161c8c089",
+            "rows": 80350,
+            "scope": "All three deep models, train split only",
+            "loader_rule": "Read each epoch in position order. Disable additional shuffling and random transforms."
+          },
+          "compute_precision": "FP32 for all three models; AMP and TF32 disabled.",
+          "early_stopping_scope": "Each model follows the same stopping rule. Until it stops, it uses the same schedule as the other models for every corresponding epoch."
+        },
+        "hog_linear_svm": {
+          "input": "Same deterministic resize and padding; convert RGB to grayscale in [0,1]",
+          "augmentation": "None",
+          "hog": {
+            "orientations": 9,
+            "pixels_per_cell": [
+              8,
+              8
+            ],
+            "cells_per_block": [
+              2,
+              2
+            ],
+            "block_norm": "L2-Hys",
+            "transform_sqrt": false,
+            "feature_vector": true,
+            "channel_axis": null
+          },
+          "scaler": "StandardScaler fit on train only",
+          "model": "LinearSVC, L2 penalty, squared_hinge, dual=True, class_weight=None",
+          "random_state": 2026,
+          "max_iter": 20000,
+          "C_grid": [
+            0.001,
+            0.01,
+            0.1,
+            1.0,
+            10.0
+          ],
+          "selection": "Fit each C on train; highest validation macro-F1; smallest C on ties",
+          "test_model": "Use selected train-fitted pipeline; Safavid score = decision_function"
+        },
+        "final_evaluation": {
+          "test_access": "Score test only after model settings and checkpoint selections are fixed",
+          "metrics": [
+            "accuracy",
+            "balanced_accuracy",
+            "macro_F1",
+            "per-class precision/recall/F1"
+          ],
+          "confusion_matrix": "Rows=true, columns=predicted; class order [NonSafavid, Safavid]",
+          "prediction_columns": [
+            "ImageID",
+            "SplitGroup",
+            "y_true",
+            "y_pred",
+            "Safavid_score"
+          ],
+          "layercam_selection": "Highest best-validation macro-F1 among the three deep models",
+          "layercam_exact_tie_order": [
+            "ConvNeXt-Tiny",
+            "ResNet50",
+            "DINOv2-Small"
+          ]
+        },
+        "run_records": [
+          "Actual library versions, pretrained weight identifier or resolved revision, GPU and precision",
+          "Physical batch size and gradient accumulation",
+          "Epoch history and best validation predictions",
+          "Best checkpoint and resumable last checkpoint with optimizer, epoch, early stopping and RNG state",
+          "Final test predictions for each method"
+        ],
+        "parent_protocol_sha256": "9f31e9d8e0f34c4510ba0d67d1a6dac5edfb90987fe21bedc116c377ec2556cb"
+      }
+    }
+  },
+  "source_excerpts": {},
+  "pipeline_sha256": "48b306d2d2efbf72036b8c69bfecc9580980c4faceac467953422b97e185e36c",
+  "pipeline_type": "builtins.dict",
+  "load_warnings": [
+    "datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC)."
+  ],
+  "pipeline_components": {
+    "run_info": {
+      "type": "builtins.dict"
+    },
+    "selection": {
+      "type": "builtins.dict"
+    },
+    "pipeline": {
+      "type": "sklearn.pipeline.Pipeline",
+      "parameters": {
+        "memory": null,
+        "steps": [
+          [
+            "scaler",
+            "StandardScaler()"
+          ],
+          [
+            "svm",
+            "LinearSVC(C=0.001, dual=True, max_iter=20000, random_state=2026)"
+          ]
+        ],
+        "transform_input": null,
+        "verbose": false
+      },
+      "classes_": [
+        0,
+        1
+      ],
+      "n_features_in_": 26244
+    }
+  }
+}
