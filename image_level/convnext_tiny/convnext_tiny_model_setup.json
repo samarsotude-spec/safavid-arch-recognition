@@ -1,0 +1,36 @@
+{
+  "created_utc": "2026-08-26T14:38:15.785873+00:00",
+  "model_name": "torchvision_convnext_tiny",
+  "initial_weights": "ConvNeXt_Tiny_Weights.IMAGENET1K_V1",
+  "classifier_input_features": 768,
+  "classifier_output_classes": 2,
+  "total_parameters": 27821666,
+  "trainable_parameters": 27821666,
+  "frozen_parameters": 0,
+  "fine_tuning_strategy": "full fine-tuning",
+  "loss": "CrossEntropyLoss with label_smoothing=0.1",
+  "optimizer": {
+    "name": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001
+  },
+  "scheduler": {
+    "name": "ReduceLROnPlateau",
+    "mode": "max",
+    "factor": 0.5,
+    "patience": 2,
+    "minimum_learning_rate": 1e-06
+  },
+  "maximum_epochs": 20,
+  "early_stopping_patience": 5,
+  "checkpoint_selection_metric": "validation macro F1",
+  "fixed_training_seeds": [
+    42,
+    52,
+    62
+  ],
+  "device": "cuda",
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "forward_pass_verified": true,
+  "test_subset_opened": false
+}
