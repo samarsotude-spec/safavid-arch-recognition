@@ -1,0 +1,35 @@
+{
+  "manifest_sha256": "b343c88a612bde56aebd9360ae9fff659a5027662fb6f6667b29481a14aa091e",
+  "predictions": {
+    "DINOv2-Base": {
+      "path": "/content/drive/MyDrive/Phase2_site_seed42_v1_decodeQC1/experiments/protocol_v12_dinov2base_matched_v6_seed2026/DINOv2-Base/test_epoch09_threshold05_v1/test_predictions.csv",
+      "sha256": "3a88a3ef5cfb59e2f9eca6aeb5cc7ef3ed2e5ef3b8318c177a69b4fb39c47523"
+    },
+    "DINOv2-Small": {
+      "path": "/content/drive/MyDrive/Phase2_site_seed42_v1_decodeQC1/experiments/protocol_v6_multiview_finetune_seed2026/test_comparison_threshold05_v1/DINOv2-Small/test_predictions.csv",
+      "sha256": "785aaf777e6bd8ca3a1eaccde1214440ee48f783cac14013ead239ae7aeeb21b"
+    },
+    "ResNet50": {
+      "path": "/content/drive/MyDrive/Phase2_site_seed42_v1_decodeQC1/experiments/protocol_v6_multiview_finetune_seed2026/test_comparison_threshold05_v1/ResNet50/test_predictions.csv",
+      "sha256": "58d2b1323983cf180f7574b32baedae40f71c3a8b9f4b7313df870b1c99e014a"
+    },
+    "ConvNeXt-Tiny": {
+      "path": "/content/drive/MyDrive/Phase2_site_seed42_v1_decodeQC1/experiments/protocol_v6_multiview_finetune_seed2026/test_comparison_threshold05_v1/ConvNeXt-Tiny/test_predictions.csv",
+      "sha256": "9a111ff746bf5395ab9d1010868dc3e0b44981c98fb0a8d520cd53e40179edfb"
+    },
+    "HOG+Linear SVM": {
+      "path": "/content/drive/MyDrive/Phase2_site_seed42_v1_decodeQC1/experiments/protocol_v2_seed2026/HOG_LinearSVM/test_original_v2_margin0_v1/test_predictions.csv",
+      "sha256": "bb702a4b516ef8b4564d6e237857aa9a91b8efb5f38ec1ed3cf9df489567954f"
+    }
+  },
+  "bootstrap_seed": 20261120,
+  "bootstrap_draws": 10000,
+  "valid_draws": 10000,
+  "resampling_unit": "SplitGroup",
+  "majority_accuracy": 0.5059847660500544,
+  "reference_class": "Safavid",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "sklearn": "1.6.1",
+  "notes": "Paired percentile intervals conditional on fitted models. No refitting. Pairwise intervals are descriptive and have no multiplicity adjustment. ROC-AUC and AP shown as point estimates."
+}

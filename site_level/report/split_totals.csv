@@ -1,0 +1,4 @@
+Split,images,groups
+test,919,127
+train,3214,448
+val,459,64

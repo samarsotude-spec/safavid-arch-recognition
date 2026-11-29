@@ -1,0 +1,7 @@
+Split,Class,images,groups_with_class
+test,NonSafavid,454,89
+test,Safavid,465,39
+train,NonSafavid,1589,314
+train,Safavid,1625,140
+val,NonSafavid,227,45
+val,Safavid,232,20
